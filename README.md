@@ -1,5 +1,31 @@
 # NextJS Custom Menu App
 
+## Quick Start
+
+```bash
+git clone https://github.com/hotuan87/wholefoods-menu-app.git
+cd wholefoods-menu-app
+npm install
+cp .env.example .env.local  # fill in RAYDIANT_MENU_API_KEY
+npm run dev
+# Juices: http://localhost:3000/menu-boards/juices?menu=5ffd5ad4-d853-48cd-a19b-421490314676
+# Smoothies: http://localhost:3000/menu-boards/smoothies?menu=<menuId>
+```
+
+## Documentation
+
+| Doc | Purpose |
+|-----|---------|
+| [CLAUDE.md](CLAUDE.md) | AI assistant context, stack reference |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design and data flow |
+| [docs/SETUP.md](docs/SETUP.md) | Zero-to-running guide |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common failure modes |
+| [docs/RUNBOOK.md](docs/RUNBOOK.md) | On-call procedures |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Commit conventions, PR workflow |
+| [SECURITY.md](SECURITY.md) | Vulnerability disclosure |
+| [TODO.md](TODO.md) | Open work items |
+| [BUGS.md](BUGS.md) | Known bugs |
+
 **URLs**
 _Note: Instructions on how to fetch `menuIds` for a given API key are available in the "Multi-location support" section below._
 
