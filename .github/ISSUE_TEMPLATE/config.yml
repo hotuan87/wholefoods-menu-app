@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Open a task or feature request
+    url: https://github.com/hotuan87/wholefoods-menu-app/blob/main/TODO.md
+    about: Add to TODO.md
+  - name: Report a bug
+    url: https://github.com/hotuan87/wholefoods-menu-app/blob/main/BUGS.md
+    about: Add to BUGS.md

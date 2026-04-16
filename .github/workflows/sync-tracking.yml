@@ -1,0 +1,28 @@
+name: Sync Tracking to GitHub Issues
+
+on:
+  push:
+    branches: [main]
+    paths: ['TODO.md', 'BUGS.md']
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - run: node scripts/sync-tracking.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || (git add TODO.md BUGS.md && git commit -m "chore(tracking): sync issue numbers [skip ci]" && git push)
